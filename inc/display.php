@@ -459,6 +459,15 @@ class Thread {
 	}
 	public function build($index=false, $isnoko50=false) {
 		global $board, $config, $debug;
+
+		if ($config['workaround_20261130']) {
+			if (empty($config['uri_thumb'])) {
+				$config['uri_thumb'] = $config['workaround_20261130_uri_thumb'];
+			};
+			if (empty($config['uri_img'])) {
+				$config['uri_img'] = $config['workaround_20261130_uri_img'];
+			};
+		};
 		
 		$hasnoko50 = $this->postCount() >= $config['noko50_min'];
 		
