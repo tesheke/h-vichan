@@ -1362,6 +1362,7 @@ function thread_find_page($thread) {
 function index($page, $mod=false, $brief = false) {
 	global $board, $config, $debug;
 
+	include 'inc/inline_debug.php';
 	$body = '';
 	$offset = round($page*$config['threads_per_page']-$config['threads_per_page']);
 
@@ -1432,6 +1433,7 @@ function index($page, $mod=false, $brief = false) {
 		$threads[] = $thread;
 
 		if (!$brief) {
+			include 'inc/inline_debug.php';
 			$body .= $thread->build(true);
 		}
 	}
@@ -1754,6 +1756,8 @@ function buildIndex($global_api = "yes") {
 		$api = new Api();
 		$catalog = array();
 	}
+
+	include 'inc/inline_debug.php';
 
 	for ($page = 1; $page <= $config['max_pages']; $page++) {
 		$filename = $board['dir'] . ($page == 1 ? $config['file_index'] : sprintf($config['file_page'], $page));
