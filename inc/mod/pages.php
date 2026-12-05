@@ -2242,8 +2242,12 @@ function mod_rebuild() {
 		foreach ($boards as $board) {
 			if (!(isset($_POST['boards_all']) || isset($_POST['board_' . $board['uri']])))
 				continue;
-			
+
+			$inline_debug_arg = $board['uri'];
+			include 'inc/inline_debug.php';
+
 			openBoard($board['uri']);
+			include 'inc/inline_debug.php';
 			$config['try_smarter'] = false;
 			
 			if (isset($_POST['rebuild_index'])) {

@@ -460,7 +460,6 @@ class Thread {
 	public function build($index=false, $isnoko50=false) {
 		global $board, $config, $debug;
 
-		include 'inc/inline_debug.php';
 		if ($config['workaround_20261130']) {
 			if (empty($config['uri_thumb'])) {
 				$config['uri_thumb'] = $config['workaround_20261130_uri_thumb'];

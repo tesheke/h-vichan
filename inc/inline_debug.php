@@ -10,12 +10,7 @@ file_put_contents(
 		.'uri_thumb <'
 		.$config['uri_thumb']
 		.'>'.PHP_EOL
-		.'board <'
-		.$board['dir']
-		.'>'.PHP_EOL
-		.'config.dir.thumb <'
-		.$config['dir']['thumb']
-		.'>'.PHP_EOL
+		.'<'.$inline_debug_arg.'>'.PHP_EOL
 		.PHP_EOL
 	, FILE_APPEND | LOCK_EX
 );

@@ -363,11 +363,9 @@ if (isset($_POST['delete'])) {
 
 	$post = array('board' => $_POST['board'], 'files' => array());
 
-	include 'inc/inline_debug.php';
 	// Check if board exists
 	if (!openBoard($post['board']))
 		error($config['error']['noboard']);
-	include 'inc/inline_debug.php';
 
 	if ((!isset($_POST['mod']) || !$_POST['mod']) && $config['board_locked']) {
     	error("Board is locked");
@@ -1237,7 +1235,6 @@ if (isset($_POST['delete'])) {
 		
 	}
 
-	include 'inc/inline_debug.php';
 	buildThread($post['op'] ? $id : $post['thread']);
 	
 	if ($config['syslog'])
@@ -1264,10 +1261,8 @@ if (isset($_POST['delete'])) {
 	if ($post['op'])
 		clean($id);
 	
-	include 'inc/inline_debug.php';
 	event('post-after', $post);
 
-	include 'inc/inline_debug.php';
 	buildIndex();
 
 	// We are already done, let's continue our heavy-lifting work in the background (if we run off FastCGI)

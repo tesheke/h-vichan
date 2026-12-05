@@ -402,6 +402,7 @@ function create_antibot($board, $thread = null) {
 function rebuildThemes($action, $boardname = false) {
 	global $config, $board, $current_locale;
 
+	include 'inc/inline_debug.php';
 	// Save the global variables
 	$_config = $config;
 	$_board = $board;
@@ -1362,7 +1363,6 @@ function thread_find_page($thread) {
 function index($page, $mod=false, $brief = false) {
 	global $board, $config, $debug;
 
-	include 'inc/inline_debug.php';
 	$body = '';
 	$offset = round($page*$config['threads_per_page']-$config['threads_per_page']);
 
@@ -1433,7 +1433,6 @@ function index($page, $mod=false, $brief = false) {
 		$threads[] = $thread;
 
 		if (!$brief) {
-			include 'inc/inline_debug.php';
 			$body .= $thread->build(true);
 		}
 	}
@@ -1757,7 +1756,8 @@ function buildIndex($global_api = "yes") {
 		$catalog = array();
 	}
 
-	include 'inc/inline_debug.php';
+
+	include 'inc/inline_debug.php'; // X
 
 	for ($page = 1; $page <= $config['max_pages']; $page++) {
 		$filename = $board['dir'] . ($page == 1 ? $config['file_index'] : sprintf($config['file_page'], $page));
