@@ -402,7 +402,6 @@ function create_antibot($board, $thread = null) {
 function rebuildThemes($action, $boardname = false) {
 	global $config, $board, $current_locale;
 
-	include 'inc/inline_debug.php';
 	// Save the global variables
 	$_config = $config;
 	$_board = $board;
@@ -531,7 +530,9 @@ function setupBoard($array) {
 	$board['dir'] = sprintf($config['board_path'], $board['uri']);
 	$board['url'] = sprintf($config['board_abbreviation'], $board['uri']);
 
+	include 'inc/inline_debug.php';
 	loadConfig();
+	include 'inc/inline_debug.php';
 
 	if (!file_exists($board['dir']))
 		@mkdir($board['dir'], 0777) or error("Couldn't create " . $board['dir'] . ". Check permissions.", true);
@@ -552,21 +553,27 @@ function openBoard($uri) {
 	if ($config['try_smarter'])
 		$build_pages = array();
 
+	include 'inc/inline_debug.php';
+
 	// And what if we don't really need to change a board we have opened?
 	if (isset ($board) && isset ($board['uri']) && $board['uri'] == $uri) {
+		include 'inc/inline_debug.php';
 		return true;
 	}
 
 	$b = getBoardInfo($uri);
 	if ($b) {
 		setupBoard($b);
+		include 'inc/inline_debug.php';
 
 		if (function_exists('after_open_board')) {
 			after_open_board();
 		}
+		include 'inc/inline_debug.php';
 
 		return true;
 	}
+	include 'inc/inline_debug.php';
 	return false;
 }
 
@@ -574,6 +581,8 @@ function getBoardInfo($uri) {
 	global $config;
 
 	if ($config['cache']['enabled'] && ($board = cache::get('board_' . $uri))) {
+		$inline_debug_arg = 'line';
+		include 'inc/inline_debug.php';
 		return $board;
 	}
 
@@ -582,10 +591,16 @@ function getBoardInfo($uri) {
 	$query->execute() or error(db_error($query));
 
 	if ($board = $query->fetch(PDO::FETCH_ASSOC)) {
+		$inline_debug_arg = 'line';
+		include 'inc/inline_debug.php';
+
 		if ($config['cache']['enabled'])
 			cache::set('board_' . $uri, $board);
 		return $board;
 	}
+
+	$inline_debug_arg = 'line';
+	include 'inc/inline_debug.php';
 
 	return false;
 }
@@ -1755,9 +1770,6 @@ function buildIndex($global_api = "yes") {
 		$api = new Api();
 		$catalog = array();
 	}
-
-
-	include 'inc/inline_debug.php'; // X
 
 	for ($page = 1; $page <= $config['max_pages']; $page++) {
 		$filename = $board['dir'] . ($page == 1 ? $config['file_index'] : sprintf($config['file_page'], $page));
