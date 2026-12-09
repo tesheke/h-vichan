@@ -210,7 +210,12 @@ function loadConfig() {
 		if (!isset($config['image_cyclical']))
 			$config['image_cyclical'] = $config['dir']['static'] . 'cycle.png';
 
+		// config がサイト設定であるのか、特定の板のものであるのかを区別するための内部値
+		// '/' は板設定を読み込んでいない状態を示す
+		$config['current_board'] = '/';
+
 		if (isset($board)) {
+			$config['current_board'] = $board['uri'];
 			if (!isset($config['uri_thumb']))
 				$config['uri_thumb'] = $config['root'] . $board['dir'] . $config['dir']['thumb'];
 			elseif (isset($board['dir']))
@@ -552,7 +557,9 @@ function openBoard($uri) {
 		$build_pages = array();
 
 	// And what if we don't really need to change a board we have opened?
-	if (isset ($board) && isset ($board['uri']) && $board['uri'] == $uri) {
+	if (isset ($board) && isset ($board['uri']) && $board['uri'] == $uri
+		&& isset($config['current_board']) && $config['current_board'] == $board['uri']) {
+
 		return true;
 	}
 
