@@ -121,7 +121,9 @@
 		}
 
 		static function closeBoard() {
-			unset($GLOBALS['board']);
+			global $board;
+			$board = null;
+			// 注意: unset($GLOBALS['board']); すると他の関数で実行中の global $board の参照が切れる
 		}
 
 	};
