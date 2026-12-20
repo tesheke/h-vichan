@@ -428,6 +428,9 @@ function rebuildThemes($action, $boardname = false) {
 	}
 
 	foreach ($themes as $theme) {
+		// Re-establish global reference in case it was unset
+		global $config, $board, $current_locale;
+
 		// Restore them
 		$config = $_config;
 		$board = $_board;
@@ -448,6 +451,9 @@ function rebuildThemes($action, $boardname = false) {
 			echo "done\n";
 		}
 	}
+
+	// Re-establish global reference in case it was unset
+	global $config, $board, $current_locale;
 
 	// Restore them again
 	$config = $_config;
